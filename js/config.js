@@ -8,7 +8,7 @@ export const HISTORIAL_FETCH_LIMIT = 3000;
 export const TEMP_SCALE = {
   minDisplay: 10,
   coldMax: 19.5,
-  okMax: 26.5,
+  okMax: 27.5,
   warnMax: 29.5,
   maxDisplay: 45
 };

@@ -37,7 +37,7 @@ Cada escena responde a una condición ambiental. Si coinciden varias, se muestra
 |---|---|---|---|---|
 | 1 | Currucutú | *Megascops choliba* | Sin lectura hace más de 150 s | p. 22 |
 | 2 | Canario costeño y periquito barbinaranja | *Sicalis flaveola* y *Brotogeris jugularis* | Ruido sobre 70 dBA | pp. 17 y 28 |
-| 3 | Guacamaya roja | *Ara macao* | Sensación térmica sobre 26.5 °C | p. 16 |
+| 3 | Guacamaya roja | *Ara macao* | Sensación térmica sobre 27,5 °C | p. 16 |
 | 4 | Zarigüeya común | *Didelphis marsupialis* | Sensación térmica bajo 19.5 °C | p. 35 |
 | 5 | Gecko de garganta blanca | *Gonatodes albogularis* | Luz sobre 550 lx | p. 37 |
 | 6 | Mariposa búho | *Caligo atreus* | Luz bajo 120 lx | p. 40 |
@@ -47,14 +47,16 @@ La mariposa búho (*Caligo atreus*) tiene grandes ocelos que recuerdan a ojos y 
 
 ### Sensación térmica
 
-El dashboard estima la sensación térmica a partir de la temperatura del aire (*t*, en °C) y la humedad relativa (*h*, en %):
+El dashboard estima la sensación térmica con el método condicional del índice de calor del National Weather Service (NWS), a partir de la temperatura del aire y la humedad relativa. Primero calcula una aproximación simple en °F y la promedia con la temperatura. Si el resultado es menor de 80 °F (26,7 °C), lo convierte a °C y lo usa. Desde ese umbral emplea la regresión Rothfusz, con sus ajustes de humedad baja o alta. El cálculo ocurre en la web; los ESP32 solo envían temperatura y humedad.
 
 ```text
-e = (h / 100) · 6.105 · exp(17.27 · t / (237.7 + t))
-sensación = t + 0.33 · e − 4.0
+T°F = 1.8 · t + 32
+aproximación = [T°F + 61 + 1.2 · (T°F − 68) + 0.094 · h] / 2
+si aproximación < 80 °F: sensación = (aproximación − 32) · 5 / 9
+si no: regresión Rothfusz del NWS (resultado convertido de °F a °C)
 ```
 
-No considera viento ni radiación solar. Los niveles que usa el panel son: frío bajo 19.5 °C, bien de 19.5 a 26.5 °C, cálido de 26.5 a 29.5 °C y bochorno sobre 29.5 °C. Si un nodo no reporta humedad, el panel muestra la temperatura del aire y lo indica.
+Es un índice estimado para calor y sombra, no una medición directa de confort; no incorpora la radiación solar local ni las condiciones personales. Los niveles que usa el panel son: frío bajo 19.5 °C, bien de 19.5 a 27.5 °C, cálido sobre 27.5 y hasta 29.5 °C, y bochorno sobre 29.5 °C. Si un nodo no reporta humedad, el panel muestra la temperatura del aire y lo indica.
 
 ## Origen de la información de fauna
 
@@ -184,7 +186,7 @@ Los sketches escriben en `medio_ambiente/nodos/{id}/actual` y agregan lecturas a
 
 ## Ajustes de calibración
 
-Cada nodo tiene parámetros de ajuste propios en su sketch, porque usa componentes y montajes distintos. Cafetería aplica `TEMP_OFFSET = -1.7 °C`, `HUM_OFFSET = +15.5` puntos porcentuales, `LUZ_FACTOR = 0.88`, y para el micrófono `DB_SLOPE = 1.233` y `DB_OFFSET = 23.5`. Bloque 8 aplica `TEMP_OFFSET = 0 °C`, `HUM_OFFSET = 0`, `LUZ_FACTOR = 1.0`, `DB_SLOPE = 0.965` y `DB_OFFSET = 17.4`. El sonido se procesa con ponderación A y se muestra en dBA.
+Cada nodo tiene parámetros de ajuste propios en su sketch, porque usa componentes y montajes distintos. Cafetería aplica `TEMP_OFFSET = -1.7 °C`, `HUM_OFFSET = +15.5` puntos porcentuales, `LUZ_FACTOR = 0.88`, y para el micrófono `DB_SLOPE = 1.233` y `DB_OFFSET = 3.5`. Bloque 8 aplica `TEMP_OFFSET = 0 °C`, `HUM_OFFSET = 0`, `LUZ_FACTOR = 1.0`, `DB_SLOPE = 0.965` y `DB_OFFSET = -4.6`. El sonido se procesa con ponderación A y se muestra en dBA.
 
 Estos valores son ajustes prácticos para acercar las lecturas de ambos nodos a las referencias usadas en el proyecto y hacerlas más comparables. No constituyen una calibración metrológica certificada. El DHT11 es menos preciso que el DHT22 y el nivel sonoro sigue siendo una estimación, dependiente del micrófono y de su calibración. Si se reemplaza un sensor o cambia su ubicación, hay que volver a validar los parámetros. El VEML7700 usa lectura automática (`VEML_LUX_AUTO`) en ambos nodos.
 

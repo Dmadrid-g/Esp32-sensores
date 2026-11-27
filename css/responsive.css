@@ -186,8 +186,6 @@
 
 @media (max-width: 460px) {
   .gauge-axis { font-size: 0.62rem; }
-  .gauge-axis .ax-mid1 { transform: translateX(-68%); }
-  .gauge-axis .ax-mid2 { transform: translateX(-32%); }
 }
 
 @media (max-width: 349px) {
@@ -223,7 +221,7 @@
 
 @media (max-width: 840px) {
   .gl-item { align-items: flex-start; white-space: normal; }
-  .gl-copy { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+  .gl-copy { display: inline-flex; flex-direction: row; min-width: 0; line-height: 1.15; }
   .gl-copy small { font-size: 0.88em; opacity: 0.86; }
   .gl-item i { margin-top: 0.2em; }
 }

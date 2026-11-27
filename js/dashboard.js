@@ -164,7 +164,7 @@ function resolverEscenaConHisteresis(d, isOffline, nodeId) {
   const bajo = (v, entra, sale, estaba) => v !== null && v < (estaba ? sale : entra);
 
   const candidateScene = sobre(ruido, 70.0, 68.5, previous === "noise") ? "noise"
-    : sobre(sens, 26.5, 26.1, previous === "heat") ? "heat"
+    : sobre(sens, 27.5, 27.1, previous === "heat") ? "heat"
     : bajo(sens, 19.5, 19.9, previous === "cold") ? "cold"
     : sobre(luz, 550, 510, previous === "bright") ? "bright"
     : bajo(luz, 120, 135, previous === "dim") ? "dim"
@@ -698,7 +698,7 @@ function renderHero() {
       $("hSub").textContent = "El nivel de sonido está activo; si buscas silencio total para estudiar, revisa la otra ubicación.";
     } else if (scene === "heat") {
       $("hTitle").textContent = "Se siente calor";
-      $("hSub").textContent = "La sensación térmica pasa de 26.5 °C; conviene ubicarse cerca de ventilación o sombra.";
+      $("hSub").textContent = "La sensación térmica supera 27,5 °C; conviene ubicarse cerca de ventilación o sombra.";
     } else if (scene === "cold") {
       $("hTitle").textContent = "Se siente fresco";
       $("hSub").textContent = "La sensación térmica está bajo 19.5 °C; buen punto para estudiar abrigado y tranquilo.";

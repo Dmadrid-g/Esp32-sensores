@@ -33,7 +33,7 @@ const int HISTORIAL_CADA = 6;              // guarda en historial cada 60 s
 
 // Calibracion lineal (Microfono Estano: y = DB_SLOPE * dBA + DB_OFFSET)
 const float DB_SLOPE  = 0.965f;
-const float DB_OFFSET = 17.4f;
+const float DB_OFFSET = -4.6f;
 
 // ---------- CALIBRACION OTROS SENSORES ----------
 const bool  DEBUG_SONIDO = true;

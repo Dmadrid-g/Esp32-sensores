@@ -33,7 +33,7 @@ const int HISTORIAL_CADA = 6;              // guarda en historial cada 60 s
 
 // Calibracion lineal (Microfono Normal: y = DB_SLOPE * dBA + DB_OFFSET)
 const float DB_SLOPE  = 1.233f;
-const float DB_OFFSET = 23.5f;
+const float DB_OFFSET = 3.5f;
 
 // ---------- CALIBRACION OTROS SENSORES ----------
 const bool  DEBUG_SONIDO = true;   // imprime detalle del micro en el serial

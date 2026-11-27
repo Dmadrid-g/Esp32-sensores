@@ -33,7 +33,7 @@ export const FOOT_SCENES = [
   {
     key: "heat",
     name: "Guacamaya roja",
-    rule: "3. Sensación térmica sobre 26.5 °C",
+    rule: "3. Sensación térmica sobre 27,5 °C",
     sci: "Ara macao",
     family: "Ave · Psittacidae",
     iucn: "IUCN: Preocupación menor (LC)",

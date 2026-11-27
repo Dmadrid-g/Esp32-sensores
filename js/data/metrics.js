@@ -17,7 +17,7 @@ export const METRICS = [
     icon: `<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/><circle cx="12" cy="12" r="4"/>`,
     levels: [
       [19.5, "Se siente frío", "info", "Sensación térmica fría"],
-      [26.5, "Se siente bien", "ok", "Sensación térmica cómoda"],
+      [27.5, "Se siente bien", "ok", "Sensación térmica cómoda"],
       [29.5, "Se siente cálido", "warn", "Sensación térmica cálida"],
       [Infinity, "Bochorno", "bad", "Sensación térmica de bochorno"]
     ]
